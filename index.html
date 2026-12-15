@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>GinjalKu – Pendamping Penyakit Ginjal Kronik</title>
+<meta name="claude:search" content="Aplikasi pendamping untuk penyakit ginjal kronik (CKD) dalam bahasa Indonesia: edukasi pencegahan dan diet, tips meredakan gejala, pengingat minum obat, serta pencatat cairan, tekanan darah, dan berat badan. Tampilan gaya iOS dengan gradasi warna lembut, kartu kaca, dan tombol membal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7b61ff">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--b1:#e5d4ff;--b2:#bfe0ff;--b3:#ffd9e6;--card:rgba(255,255,255,.62);--card2:rgba(255,255,255,.45);--line:rgba(255,255,255,.75);--tx:#1d1b34;--sub:#5d5a7a;--ac:#7b61ff;--ac2:#ff7eb3;--ok:#2fb67c;--warn:#e5484d;--shadow:0 10px 30px rgba(90,70,160,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--b1:#2a1a52;--b2:#10264a;--b3:#3b1a38;--card:rgba(34,32,60,.62);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--tx:#f3f1ff;--sub:#b5b2d6;--ac:#9b86ff;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--b1:#2a1a52;--b2:#10264a;--b3:#3b1a38;--card:rgba(34,32,60,.62);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--tx:#f3f1ff;--sub:#b5b2d6;--ac:#9b86ff;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(160deg,var(--b1),var(--b2) 55%,var(--b3));background-attachment:fixed;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:260px;height:260px;background:#a78bfa;top:-60px;left:-70px}
+.b2{width:300px;height:300px;background:#ff9ec4;bottom:80px;right:-110px;animation-delay:-5s}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 18px 120px}
+h1{font-size:32px;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.15}
+h2{font-size:22px;letter-spacing:-.01em;margin:22px 0 10px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+.view{display:none}.view.on{display:block;animation:pop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.btn{border:0;border-radius:18px;padding:13px 18px;font:600 16px/1 inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 20px rgba(123,97,255,.35);cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),filter .2s,box-shadow .2s}
+.btn:active{transform:scale(.92);filter:brightness(.92);box-shadow:0 3px 8px rgba(123,97,255,.3);transition-duration:.1s}
+.btn.soft{background:var(--card2);color:var(--tx);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:10px 14px;font-size:14px;border-radius:14px}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,nav button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%;min-width:0}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row>.btn{flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:12px;border-radius:99px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s cubic-bezier(.22,1,.36,1)}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em}
+details{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:10px;box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";font-size:24px;color:var(--sub);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+details[open] summary::after{transform:rotate(90deg)}
+details>div{padding:0 18px 16px;animation:pop .35s ease}
+details ul,.card ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--sub)}
+.alert{background:linear-gradient(135deg,rgba(229,72,77,.16),rgba(255,126,179,.16));border-color:rgba(229,72,77,.35)}
+.med{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.med:first-child{border-top:0}
+.med .t{font-weight:700;font-variant-numeric:tabular-nums;min-width:52px}.med .n{flex:1;min-width:0}
+.med.done .n{opacity:.5;text-decoration:line-through}
+.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--ac);background:transparent;color:#fff;font-size:18px;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .2s;flex:none}
+.chk:active{transform:scale(.85)}.done .chk{background:var(--ok);border-color:var(--ok)}
+.x{background:none;border:0;color:var(--sub);font-size:20px;cursor:pointer;padding:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;text-align:left;border-top:1px solid var(--line)}th{border-top:0;color:var(--sub);font-weight:600}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:496px;display:flex;padding:8px;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(60,40,140,.25);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
+nav button{flex:1;border:0;background:none;border-radius:22px;padding:8px 0 6px;color:var(--sub);font:600 11px/1.2 inherit;font-family:inherit;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+nav button span{display:block;font-size:22px;margin-bottom:2px}
+nav button:active{transform:scale(.88)}
+nav button.on{background:linear-gradient(135deg,rgba(123,97,255,.25),rgba(255,126,179,.25));color:var(--tx)}
+#toast{position:fixed;z-index:9;left:50%;top:calc(12px + env(safe-area-inset-top,0px));width:calc(100% - 28px);max-width:480px;transform:translate(-50%,-160%);padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:600;box-shadow:0 14px 40px rgba(123,97,255,.45);transition:transform .55s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
+#toast.on{transform:translate(-50%,0)}
+.empty{color:var(--sub);text-align:center;padding:10px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="toast" role="alert"></div>
+<main>
+
+<section class="view on" id="v-home">
+  <p class="sub" id="greet"></p>
+  <h1>GinjalKu</h1>
+  <p class="sub">Pendamping harian untuk penyakit ginjal kronik (CKD).</p>
+  <div class="card" style="margin-top:16px">
+    <div class="row"><div><div class="sub">Obat hari ini</div><div class="big" id="hMed">0/0</div></div>
+    <div><div class="sub">Cairan hari ini</div><div class="big" id="hWat">0 ml</div></div></div>
+    <div class="bar" style="margin-top:14px"><i id="hBar" style="width:0"></i></div>
+    <p class="sub" style="margin:8px 0 0" id="hNext"></p>
+  </div>
+  <div class="grid">
+    <button class="btn" data-go="meds">💊 Atur obat</button>
+    <button class="btn soft" data-go="track">💧 Catat cairan</button>
+  </div>
+  <h2>Mengenal CKD</h2>
+  <div class="card">
+    <p>CKD adalah penurunan fungsi ginjal secara bertahap selama 3 bulan atau lebih. Ginjal yang rusak sulit pulih, tetapi perburukannya bisa diperlambat dengan kontrol tekanan darah, gula darah, diet, dan obat yang tepat.</p>
+    <h3 style="margin-top:12px">Stadium berdasarkan eGFR</h3>
+    <table><tr><th>Stadium</th><th>eGFR</th><th>Arti</th></tr>
+    <tr><td>G1</td><td>≥ 90</td><td>Normal, ada tanda kerusakan</td></tr>
+    <tr><td>G2</td><td>60–89</td><td>Turun ringan</td></tr>
+    <tr><td>G3a</td><td>45–59</td><td>Turun ringan–sedang</td></tr>
+    <tr><td>G3b</td><td>30–44</td><td>Turun sedang–berat</td></tr>
+    <tr><td>G4</td><td>15–29</td><td>Turun berat</td></tr>
+    <tr><td>G5</td><td>&lt; 15</td><td>Gagal ginjal</td></tr></table>
+    <p class="sub" style="margin-top:8px">eGFR dalam mL/menit/1,73 m². Tanyakan hasil eGFR dan albumin urin Anda kepada dokter.</p>
+  </div>
+  <div class="card alert">
+    <h3>Segera ke IGD jika</h3>
+    <ul><li>Sesak napas berat atau nyeri dada</li><li>Urin hampir tidak keluar sama sekali</li><li>Bingung, sangat mengantuk, atau kejang</li><li>Muntah terus-menerus dan tidak bisa minum obat</li><li>Lemas berat atau jantung berdebar tidak teratur</li></ul>
+  </div>
+  <p class="sub">Aplikasi ini hanya untuk edukasi dan pencatatan, bukan pengganti dokter. Ikuti anjuran dokter dan ahli gizi Anda.</p>
+</section>
+
+<section class="view" id="v-cegah">
+  <h1>Pencegahan</h1>
+  <p class="sub">Langkah menjaga ginjal agar tidak memburuk.</p>
+  <h2>Gaya hidup</h2>
+  <details><summary>Kontrol tekanan darah</summary><div><p>Tekanan darah tinggi merusak pembuluh darah halus ginjal. Target umumnya di bawah 130/80 mmHg, tetapi target Anda ditentukan dokter.</p><ul><li>Ukur di rumah dan catat di tab Pantau</li><li>Minum obat darah tinggi tepat waktu</li><li>Kurangi garam dan hindari stres berlebih</li></ul></div></details>
+  <details><summary>Kontrol gula darah</summary><div><p>Diabetes adalah penyebab terbanyak CKD. Gula darah yang terkontrol memperlambat kerusakan ginjal.</p><ul><li>Periksa HbA1c sesuai jadwal dokter</li><li>Patuhi obat atau insulin</li><li>Batasi minuman manis dan makanan tinggi gula</li></ul></div></details>
+  <details><summary>Hindari obat yang membebani ginjal</summary><div><ul><li>Hindari obat antinyeri golongan NSAID (ibuprofen, diklofenak, asam mefenamat, naproksen) kecuali diizinkan dokter</li><li>Hati-hati dengan jamu, herbal, dan suplemen yang tidak jelas kandungannya</li><li>Sebut penyakit ginjal Anda setiap kali berobat atau menebus resep</li><li>Tanyakan dosis obat yang perlu disesuaikan dengan fungsi ginjal</li></ul></div></details>
+  <details><summary>Berhenti merokok dan batasi alkohol</summary><div><p>Rokok mempercepat penurunan fungsi ginjal dan menambah risiko penyakit jantung. Minta bantuan dokter jika sulit berhenti.</p></div></details>
+  <details><summary>Aktif bergerak dan jaga berat badan</summary><div><ul><li>Jalan cepat, bersepeda, atau berenang sekitar 150 menit per minggu bila dokter mengizinkan</li><li>Targetkan berat badan ideal secara bertahap</li><li>Tidur cukup 7–8 jam</li></ul></div></details>
+  <details><summary>Pemeriksaan rutin</summary><div><ul><li>Kreatinin dan eGFR darah</li><li>Albumin urin (ACR)</li><li>Elektrolit (kalium, natrium), hemoglobin, kalsium, fosfat</li><li>Vaksin influenza dan hepatitis B sesuai anjuran dokter</li></ul></div></details>
+  <h2>Pola makan</h2>
+  <div class="card">
+    <p class="sub">Batas tiap orang berbeda tergantung stadium dan hasil laboratorium. Minta rencana makan dari ahli gizi.</p>
+    <ul>
+      <li><b>Garam (natrium):</b> kurangi, umumnya di bawah 5 g garam per hari. Hindari mi instan, makanan kaleng, ikan asin, dan kecap berlebih.</li>
+      <li><b>Kalium:</b> bila kadarnya tinggi, batasi pisang, jeruk, kentang, tomat, dan alpukat.</li>
+      <li><b>Fosfor:</b> bila tinggi, kurangi minuman bersoda, makanan olahan, dan produk susu.</li>
+      <li><b>Protein:</b> jangan berlebihan dan jangan terlalu dibatasi. Jumlahnya ditetapkan dokter atau ahli gizi.</li>
+      <li><b>Cairan:</b> ikuti batas dari dokter, terutama bila bengkak atau urin sedikit.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-terapi">
+  <h1>Meredakan gejala</h1>
+  <p class="sub">Langkah mandiri yang aman. Obat tetap harus dari dokter.</p>
+  <h2 style="margin-top:16px">Pilih keluhan</h2>
+  <details><summary>🦵 Bengkak kaki atau wajah</summary><div><ul><li>Kurangi garam dan patuhi batas cairan</li><li>Naikkan kaki lebih tinggi dari jantung saat duduk atau berbaring</li><li>Timbang berat badan tiap pagi, naik lebih dari 1–2 kg dalam 1–2 hari perlu dilaporkan</li><li>Hindari berdiri atau duduk terlalu lama</li></ul></div></details>
+  <details><summary>🤚 Kulit gatal</summary><div><ul><li>Gunakan pelembap bebas pewangi setelah mandi</li><li>Mandi air suam-suam kuat, bukan air panas</li><li>Pakai pakaian katun yang longgar dan potong kuku pendek</li><li>Tanyakan ke dokter soal kadar fosfat dan obat gatal yang aman</li></ul></div></details>
+  <details><summary>😴 Lelah dan lemas</summary><div><ul><li>Bagi aktivitas menjadi sesi pendek dengan jeda istirahat</li><li>Olahraga ringan teratur sering membantu energi</li><li>Periksa hemoglobin, kelelahan bisa akibat anemia yang dapat diobati</li></ul></div></details>
+  <details><summary>🤢 Mual dan nafsu makan turun</summary><div><ul><li>Makan porsi kecil tetapi sering</li><li>Pilih makanan hangat atau suhu ruang, hindari bau menyengat</li><li>Bersihkan mulut sebelum makan, rasa logam di mulut sering muncul</li><li>Beri tahu dokter bila mual berlanjut lebih dari beberapa hari</li></ul></div></details>
+  <details><summary>🌙 Sulit tidur</summary><div><ul><li>Jam tidur dan bangun yang tetap</li><li>Hindari kafein dan layar ponsel menjelang tidur</li><li>Peregangan ringan atau napas dalam 5 menit sebelum tidur</li><li>Jangan minum obat tidur tanpa resep</li></ul></div></details>
+  <details><summary>⚡ Kram otot</summary><div><ul><li>Regangkan dan pijat lembut otot yang kram</li><li>Kompres hangat</li><li>Periksa kadar kalsium, kalium, dan natrium bila sering kram</li></ul></div></details>
+  <details><summary>🫁 Sesak napas ringan</summary><div><ul><li>Duduk tegak atau tidur dengan bantal lebih tinggi</li><li>Napas perlahan lewat hidung, embuskan lewat bibir mengerucut</li><li>Sesak yang memberat atau muncul saat istirahat perlu ke IGD</li></ul></div></details>
+  <div class="card alert" style="margin-top:16px"><p style="margin:0"><b>Perhatian:</b> jangan minum obat pereda nyeri, herbal, atau diuretik sendiri. Konsultasikan setiap keluhan baru ke dokter atau perawat.</p></div>
+</section>
+
+<section class="view" id="v-meds">
+  <h1>Pengingat obat</h1>
+  <p class="sub">Tambahkan obat dan jamnya. Ketuk lingkaran setelah minum.</p>
+  <div class="card" style="margin-top:16px">
+    <input id="mName" placeholder="Nama obat" maxlength="40" aria-label="Nama obat" style="margin-bottom:10px">
+    <div class="row" style="margin-bottom:12px"><input id="mDose" placeholder="Dosis, mis. 1 tablet" maxlength="30" aria-label="Dosis"><input id="mTime" type="time" value="08:00" aria-label="Jam minum"></div>
+    <div class="row"><button class="btn" id="addMed" style="flex:1">Tambah obat</button></div>
+  </div>
+  <div class="card" id="medList"></div>
+  <div class="card">
+    <h3>Notifikasi</h3>
+    <p class="sub">Pengingat berbunyi dan muncul di layar selama halaman ini terbuka. Aktifkan notifikasi browser agar lebih mudah terlihat.</p>
+    <button class="btn soft sm" id="notif">Aktifkan notifikasi</button>
+  </div>
+</section>
+
+<section class="view" id="v-track">
+  <h1>Pantau harian</h1>
+  <p class="sub">Cairan, tekanan darah, dan berat badan.</p>
+  <h2 style="margin-top:16px">Cairan hari ini</h2>
+  <div class="card">
+    <div class="row" style="align-items:flex-end"><div class="big" id="wMl">0 ml</div><div class="sub" style="text-align:right">batas <span id="wLim"></span> ml</div></div>
+    <div class="bar" style="margin:10px 0 14px"><i id="wBar" style="width:0"></i></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)"><button class="btn sm" data-w="100">+100</button><button class="btn sm" data-w="200">+200</button><button class="btn sm" data-w="250">+250</button></div>
+    <div class="row" style="margin-top:12px"><input id="wSet" type="number" inputmode="numeric" placeholder="Atur batas (ml)" aria-label="Batas cairan"><button class="btn soft sm" id="wSave">Simpan</button><button class="btn soft sm" id="wReset">Reset</button></div>
+    <p class="sub" style="margin:10px 0 0">Hitung semua cairan: air, teh, sup, es, dan buah berair.</p>
+  </div>
+  <h2>Tekanan darah dan berat</h2>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><input id="lS" type="number" inputmode="numeric" placeholder="Sistol" aria-label="Sistol"><input id="lD" type="number" inputmode="numeric" placeholder="Diastol" aria-label="Diastol"><input id="lB" type="number" inputmode="decimal" step="0.1" placeholder="BB kg" aria-label="Berat badan"></div>
+    <button class="btn" id="addLog" style="width:100%">Simpan catatan</button>
+    <div id="logList" style="margin-top:12px"></div>
+  </div>
+</section>
+
+</main>
+<nav aria-label="Menu utama">
+  <button class="on" data-t="home"><span>🏠</span>Beranda</button>
+  <button data-t="cegah"><span>🛡️</span>Cegah</button>
+  <button data-t="terapi"><span>🌿</span>Gejala</button>
+  <button data-t="meds"><span>💊</span>Obat</button>
+  <button data-t="track"><span>📈</span>Pantau</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={meds:[],water:{d:"",ml:0,lim:1500},log:[]};
+try{const r=localStorage.getItem("ginjalku");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("ginjalku",JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toLocaleDateString("sv");
+const tap=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+if(S.water.d!==today())S.water={d:today(),ml:0,lim:S.water.lim||1500};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function go(t){$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo({top:0,behavior:"smooth"});tap()}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+const h=new Date().getHours();
+$("#greet").textContent=h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam";
+
+function renderMeds(){
+  const L=$("#medList"),m=[...S.meds].sort((a,b)=>a.time.localeCompare(b.time));
+  if(!m.length){L.innerHTML='<div class="empty">Belum ada obat. Tambahkan obat pertama Anda di atas.</div>'}
+  else L.innerHTML=m.map(x=>`<div class="med ${x.taken===today()?"done":""}"><span class="t">${esc(x.time)}</span><div class="n"><b>${esc(x.name)}</b><div class="sub">${esc(x.dose||"")}</div></div><button class="chk" data-id="${x.id}" aria-label="Tandai sudah diminum">✓</button><button class="x" data-del="${x.id}" aria-label="Hapus">✕</button></div>`).join("");
+  $$(".chk").forEach(b=>b.onclick=()=>{const x=S.meds.find(o=>o.id==b.dataset.id);x.taken=x.taken===today()?"":today();save();tap();renderAll()});
+  $$("[data-del]").forEach(b=>b.onclick=()=>{S.meds=S.meds.filter(o=>o.id!=b.dataset.del);save();renderAll()});
+}
+function renderHome(){
+  const t=S.meds.length,d=S.meds.filter(x=>x.taken===today()).length;
+  $("#hMed").textContent=d+"/"+t;$("#hWat").textContent=S.water.ml+" ml";
+  $("#hBar").style.width=(t?d/t*100:0)+"%";
+  const n=new Date().toTimeString().slice(0,5),nx=[...S.meds].filter(x=>x.taken!==today()).sort((a,b)=>a.time.localeCompare(b.time));
+  const up=nx.find(x=>x.time>=n)||nx[0];
+  $("#hNext").textContent=!t?"Tambahkan obat untuk mulai pengingat.":up?"Berikutnya: "+up.name+" pukul "+up.time:"Semua obat hari ini sudah diminum. Bagus!";
+}
+function renderWater(){
+  const w=S.water;$("#wMl").textContent=w.ml+" ml";$("#wLim").textContent=w.lim;
+  $("#wBar").style.width=Math.min(100,w.ml/w.lim*100)+"%";
+  $("#wBar").style.background=w.ml>w.lim?"linear-gradient(90deg,#e5484d,#ff7eb3)":"";
+}
+function renderLog(){
+  const L=$("#logList");
+  if(!S.log.length){L.innerHTML='<div class="empty">Belum ada catatan.</div>';return}
+  L.innerHTML="<table><tr><th>Tanggal</th><th>TD</th><th>BB</th><th></th></tr>"+S.log.slice(-7).reverse().map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.s)}/${esc(x.di)}</td><td>${x.b?esc(x.b)+" kg":"-"}</td><td><button class="x" data-ld="${x.id}" aria-label="Hapus">✕</button></td></tr>`).join("")+"</table>";
+  $$("[data-ld]").forEach(b=>b.onclick=()=>{S.log=S.log.filter(o=>o.id!=b.dataset.ld);save();renderLog()});
+}
+function renderAll(){renderMeds();renderHome();renderWater();renderLog()}
+
+$("#addMed").onclick=()=>{
+  const name=$("#mName").value.trim(),time=$("#mTime").value;
+  if(!name||!time){toast("Isi nama obat dan jamnya dulu.");return}
+  S.meds.push({id:Date.now(),name,dose:$("#mDose").value.trim(),time,taken:""});
+  save();tap();$("#mName").value="";$("#mDose").value="";renderAll();
+};
+$$("[data-w]").forEach(b=>b.onclick=()=>{S.water.ml+=+b.dataset.w;save();tap();renderAll();if(S.water.ml>S.water.lim)toast("Batas cairan hari ini terlampaui.")});
+$("#wReset").onclick=()=>{S.water.ml=0;save();renderAll()};
+$("#wSave").onclick=()=>{const v=+$("#wSet").value;if(v>0){S.water.lim=v;save();$("#wSet").value="";renderAll()}};
+$("#addLog").onclick=()=>{
+  const s=$("#lS").value,d=$("#lD").value,b=$("#lB").value;
+  if(!s||!d){toast("Isi sistol dan diastol.");return}
+  S.log.push({id:Date.now(),d:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short"}),s,di:d,b});
+  save();tap();["#lS","#lD","#lB"].forEach(i=>$(i).value="");renderLog();
+  if(+s>=180||+d>=120)toast("Tekanan darah sangat tinggi. Hubungi dokter atau ke IGD bila ada gejala.");
+};
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),9000)}
+$("#toast").onclick=()=>$("#toast").classList.remove("on");
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.7);o.start();o.stop(c.currentTime+.7)}catch(e){}}
+function check(){
+  const hm=new Date().toTimeString().slice(0,5);
+  S.meds.forEach(m=>{const k=today()+hm;if(m.time===hm&&m.taken!==today()&&m.alert!==k){m.alert=k;save();toast("💊 Waktunya minum "+m.name+(m.dose?" ("+m.dose+")":""));beep();
+    try{if(window.Notification&&Notification.permission==="granted")new Notification("Waktunya minum obat",{body:m.name+" "+m.dose})}catch(e){}}});
+  if(S.water.d!==today()){S.water={d:today(),ml:0,lim:S.water.lim};save();renderAll()}
+}
+setInterval(check,15000);
+$("#notif").onclick=()=>{try{Notification.requestPermission().then(p=>toast(p==="granted"?"Notifikasi aktif.":"Notifikasi tidak diizinkan browser."))}catch(e){toast("Browser ini tidak mendukung notifikasi.")}};
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+renderAll();check();
+</script>
+</body>
+</html>
